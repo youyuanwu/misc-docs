@@ -1,0 +1,754 @@
+<!DOCTYPE HTML>
+<html lang="en" class="navy sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Free Will and Semantics - youyuanwu</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="Personal site of youyuanwu">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="../../favicon.svg">
+        <link rel="shortcut icon" href="../../favicon.png">
+        <link rel="stylesheet" href="../../css/variables.css">
+        <link rel="stylesheet" href="../../css/general.css">
+        <link rel="stylesheet" href="../../css/chrome.css">
+        <link rel="stylesheet" href="../../css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="../../FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="../../fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="highlight-css" href="../../highlight.css">
+        <link rel="stylesheet" id="tomorrow-night-css" href="../../tomorrow-night.css">
+        <link rel="stylesheet" id="ayu-highlight-css" href="../../ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "../../";
+            const default_light_theme = "navy";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "../../searchindex.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="../../toc.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('navy')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="../../toc.html"></iframe>
+            </noscript>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">youyuanwu</h1>
+
+                    <div class="right-buttons">
+                        <a href="../../print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/youyuanwu/youyuanwu.github.io" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+                        <a href="https://github.com/youyuanwu/youyuanwu.github.io/edit/main/docs/philosophy/A-remarks/13-free-will-and-semantics.md" title="Suggest an edit" aria-label="Suggest an edit" rel="edit">
+                            <i id="git-edit-button" class="fa fa-edit"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <i class="fa fa-spinner fa-spin"></i>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.4/dist/katex.min.css">
+<h1 id="free-will-and-semantics"><a class="header" href="#free-will-and-semantics">Free Will and Semantics</a></h1>
+<p>The <a href="../01-freewill/01-introduction.html">free will problem</a> is unusual among philosophical problems in how much of it is <em>linguistic</em>. Two people can agree on every physical, neurological, and psychological fact — agree about determinism, about the <a href="../../general/04-free-will.html">Libet experiments</a>, about the causal history of a given choice — and still disagree, sharply and sincerely, about whether the agent acted <em>freely</em>. When disagreement survives complete agreement about the facts, the disagreement is (at least partly) about <strong>what the words mean</strong>.</p>
+<p>This remark takes that observation seriously and runs the machinery of <a href="../../../docs/philosophy/07-language/03-theories-overview.html">theories of meaning</a> over the free-will vocabulary. It has three theses:</p>
+<ol>
+<li><strong>The phrase "free will" is not one concept but a family</strong>, and its central component — "<em>could have done otherwise</em>" — is a <strong>modal</strong> expression whose truth-conditions are fixed only relative to a contextually supplied parameter. Fix the parameter one way and determinism annihilates freedom; fix it another way and determinism is irrelevant. The metaphysics does not fix the parameter.</li>
+<li><strong>Different definitions demonstrably give different verdicts</strong>, and the major positions in the debate can be <em>derived</em> from definitional choices rather than from disagreement about the world. The map of positions is, to a surprising degree, a map of definitions.</li>
+<li><strong>The dispute is nevertheless not <em>merely</em> verbal — but semantic ascent does not reach bedrock either.</strong> Something survives when the word "free" is barred: the question of which concept, if any, can carry the normative weight of <a href="../01-freewill/08-concepts/01-moral-responsibility.html">basic desert</a>. But that residue is not a neutral resting place. Both parties may reject it as a restatement of what they were arguing about, and the vocabulary it is stated in — <em>deserve</em>, <em>fitting</em>, <em>ought</em> — submits to exactly the analysis Parts I–V apply to <em>free</em>. The ascent relocates the problem; it does not terminate it. What <em>can</em> be done is to go <strong>granular</strong>: stop asking whether free will exists, treat "free will" as an explicit list of concepts, and settle coherence and instantiation for each one separately. Most of the list turns out to be agreed by everybody, and the disagreement compresses into a small, clearly labelled remainder.</li>
+</ol>
+<hr />
+<h2 id="part-i--the-semantic-predicament"><a class="header" href="#part-i--the-semantic-predicament">Part I — The semantic predicament</a></h2>
+<h3 id="word-concept-property"><a class="header" href="#word-concept-property">Word, concept, property</a></h3>
+<p>Three things must be kept apart, because disagreement can live at any of the three levels:</p>
+<ul>
+<li><strong>Word:</strong> the English string <em>"free will"</em> (and <em>"free," "could," "up to"</em>).
+How is this expression used? What are its truth-conditions?</li>
+<li><strong>Concept:</strong> the mental/communal representation FREE WILL.
+What do we (folk, philosophers, lawyers) <em>think</em> free will is?</li>
+<li><strong>Property:</strong> the worldly item, if any.
+Is there anything out there answering to it?</li>
+</ul>
+<p>Failures to distinguish these generate most of the debate's frustration. "There is no free will" may mean <em>the word has no referent</em>, or <em>the folk concept is uninstantiated</em>, or <em>the property everyone assumed exists doesn't</em>. Conversely "we obviously have free will" is usually a claim about the ordinary <strong>word</strong> ("she signed of her own free will") being correctly applied — which settles nothing about the <strong>property</strong> a libertarian is after.</p>
+<p>The standard diagnosis is that we are dealing with a term that lives a <strong>double life</strong>: an ordinary, deeply entrenched folk locution <em>and</em> a philosophers' term of art. The folk phrase has a long, stable, everyday usage in law, morals, and ordinary description; the term of art was invented to name whatever it is that would make <a href="../01-freewill/08-concepts/01-moral-responsibility.html">desert-based responsibility</a> legitimate. There is no antecedent guarantee that these pick out the same thing — and if they do not, then the sentence "free will exists" has no determinate truth value until you say which you mean.</p>
+<h3 id="free-is-a-negatively-defined-contrast-dependent-term"><a class="header" href="#free-is-a-negatively-defined-contrast-dependent-term">"Free" is a negatively defined, contrast-dependent term</a></h3>
+<p>Austin observed that words like <em>"real"</em> function as <strong>trouser-words</strong>: the negative wears the trousers. We do not learn what a <em>real</em> duck is by contemplating duck-essence; we learn it by learning the ways a putative duck can fail to be real — decoy, toy, hallucination, stuffed. The positive term means only <em>"not any of the relevant ways of failing."</em></p>
+<p>"<strong>Free</strong>" behaves the same way, and this is not a quirk but the central semantic fact about it. We learn "he did it freely" from its contrast cases:</p>
+<ul>
+<li><em>not coerced</em> (a gun to the head),</li>
+<li><em>not compelled</em> (addiction, phobia, obsession),</li>
+<li><em>not manipulated</em> (hypnosis, brainwashing, covert neural intervention),</li>
+<li><em>not ignorant</em> (he didn't know the glass was poisoned),</li>
+<li><em>not physically forced</em> (his hand was pushed),</li>
+<li><em>not incapacitated</em> (asleep, delirious, in seizure).</li>
+</ul>
+<p>Two consequences follow immediately.</p>
+<p><strong>First, "free" is <em>contrastive</em>, and its content depends on a Question Under Discussion.</strong> "Was she free?" is elliptical for "free <em>from what</em>?" — and different conversational contexts supply different contrast classes. Just as contrastivism about causation replaces "<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span> caused <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">e</span></span></span></span>" with "<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span> rather than <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6887em;"></span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6887em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∗</span></span></span></span></span></span></span></span></span></span></span> caused <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">e</span></span></span></span> rather than <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6887em;"></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6887em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∗</span></span></span></span></span></span></span></span></span></span></span>," ability ascriptions are naturally read as "free to <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">φ</span></span></span></span> rather than <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">ψ</span></span></span></span>, given that <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07153em;">C</span></span></span></span>" with <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07153em;">C</span></span></span></span> contextually supplied. The metaphysician who asks "but was she <em>really</em>, <em>ultimately</em> free?" is proposing an unusual and maximally demanding contrast class: <em>free from the entire causal order</em>. That is a legitimate question — but it is a <em>new</em> question, not the disambiguation of the old one.</p>
+<p><strong>Second, the folk term carries no commitment about determinism at all.</strong> The excusing conditions the folk actually use are <em>local</em>: they distinguish some causal histories from others. Determinism is not on the list, because determinism does not discriminate — it applies equally to the coerced and the uncoerced, the addict and the connoisseur. A predicate whose whole job is to sort cases cannot be <em>analytically</em> threatened by a thesis that applies uniformly to every case. This is the strongest linguistic consideration in compatibilism's favour, and also the reason compatibilism can feel like it is changing the subject: it defends exactly the word's ordinary job, which may not be the job the metaphysician wanted done.</p>
+<h3 id="the-paradigm-case-argument-and-why-it-fails"><a class="header" href="#the-paradigm-case-argument-and-why-it-fails">The paradigm-case argument and why it fails</a></h3>
+<p>Mid-century ordinary-language philosophers (Flew, Malcolm, and a strand in Ayer) pressed this into an argument:</p>
+<blockquote>
+<p>We learned the expression "of his own free will" ostensively, from paradigms — a man marrying without coercion, a shopper choosing a tie. If those are not cases of acting freely, the phrase means nothing. Therefore free acts exist, and no scientific discovery could show otherwise.</p>
+</blockquote>
+<p>The <strong>paradigm-case argument</strong> is now generally rejected, and understanding <em>why</em> is instructive, because the same fallacy recurs constantly in informal free-will discussion. Ostensive learning fixes the <strong>extension</strong> of a term relative to how the world was presumed to be; it does not guarantee that the term's <strong>presuppositions</strong> are satisfied. We learned "witch" from paradigms too. If the phrase's ordinary use carries a presupposition — <em>that the agent was, in the deep sense, the origin of the act</em> — then discovering the presupposition false can undermine every application, paradigms included. Whether "free" carries such a presupposition is precisely what is contested; the paradigm-case argument simply assumes it does not.</p>
+<p>The lesson generalizes into a rule for the whole debate: <strong>facts about usage constrain but do not settle metaphysics.</strong> Usage tells you what a competent speaker asserts; it does not tell you whether what she asserts is true.</p>
+<hr />
+<h2 id="part-ii--the-modal-core-the-semantics-of-could-have-done-otherwise"><a class="header" href="#part-ii--the-modal-core-the-semantics-of-could-have-done-otherwise">Part II — The modal core: the semantics of "could have done otherwise"</a></h2>
+<p>The single most consequential expression in the debate is "<strong>could have done otherwise</strong>." Almost the entire compatibilism/incompatibilism dispute can be reconstructed as a dispute about its semantics.</p>
+<h3 id="ability-ascriptions-are-relative-modals"><a class="header" href="#ability-ascriptions-are-relative-modals">Ability ascriptions are relative modals</a></h3>
+<p>In possible-worlds terms, an ability ascription has the schematic form</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">"</span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="mord"> can </span><span class="mord mathnormal">φ</span><span class="mord"> at </span><span class="mord mathnormal">t</span><span class="mord"> in </span><span class="mord mathnormal" style="margin-right:0.02691em;">w</span><span class="mord">"</span></span><span class="mspace" style="margin-right:1em;"></span><span class="mord text"><span class="mord">is true</span></span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⟺</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.841em;vertical-align:-0.0391em;"></span><span class="mord">∃</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02691em;">w</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.02691em;">w</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.9963em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="mord text"><span class="mord"> </span><span class="mord mathnormal">φ</span><span class="mord">s at </span></span><span class="mord mathnormal">t</span><span class="mord text"><span class="mord"> in </span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02691em;">w</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mpunct">,</span></span></span></span></span></p>
+<p>where <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.02691em;">w</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">t</span><span class="mclose">)</span></span></span></span> is an <strong>accessibility relation</strong> — the set of worlds counted as relevantly open. Everything turns on <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.00773em;">R</span></span></span></span>, and <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.00773em;">R</span></span></span></span> is not delivered by the metaphysics. It is a semantic parameter.</p>
+<p>Kratzer's standard treatment makes the parameter explicit and doubles it. A modal is evaluated relative to a <strong>modal base</strong> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span></span></span></span> (a function from worlds to sets of propositions — the facts held fixed) and an <strong>ordering source</strong> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span></span></span></span> (which ranks the remaining worlds by normality, stereotypicality, or the agent's goals):</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.239em;vertical-align:-0.25em;"></span><span class="mopen"><span class="mopen">[</span><span class="mspace" style="margin-right:-0.1778em;"></span><span class="mopen">[</span></span><span class="mord text"><span class="mord">can </span></span><span class="mord mathnormal">φ</span><span class="mclose"><span class="mclose"><span class="mclose">]</span><span class="mspace" style="margin-right:-0.1778em;"></span><span class="mclose">]</span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.989em;"><span style="top:-3.2029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.02691em;">w</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight" style="margin-right:0.10764em;">f</span><span class="mpunct mtight">,</span><span class="mord mathnormal mtight" style="margin-right:0.03588em;">g</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6684em;vertical-align:-0.024em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⟺</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.841em;vertical-align:-0.0391em;"></span><span class="mord">∃</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.02691em;">w</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8019em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.8em;vertical-align:-0.65em;"></span><span class="mord"><span class="mord"><span class="mord mathrm">Best</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3448em;"><span style="top:-2.5198em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03588em;">g</span><span class="mopen mtight">(</span><span class="mord mathnormal mtight" style="margin-right:0.02691em;">w</span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.3552em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:-0.1667em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size2">(</span></span><span class="mop op-symbol large-op" style="position:relative;top:0em;">⋂</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.02691em;">w</span><span class="mclose">)</span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size2">)</span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.3324em;vertical-align:-0.25em;"></span><span class="mopen"><span class="mopen">[</span><span class="mspace" style="margin-right:-0.1778em;"></span><span class="mopen">[</span></span><span class="mord mathnormal">φ</span><span class="mclose"><span class="mclose"><span class="mclose">]</span><span class="mspace" style="margin-right:-0.1778em;"></span><span class="mclose">]</span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:1.0824em;"><span style="top:-3.2029em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.02691em;">w</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8278em;"><span style="top:-2.931em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1.</span></span></span></span></span></p>
+<p>The crucial structural fact is <strong>antitone monotonicity in the modal base</strong>: adding propositions to <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.02691em;">w</span><span class="mclose">)</span></span></span></span> shrinks <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop op-symbol small-op" style="position:relative;top:0em;">⋂</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.02691em;">w</span><span class="mclose">)</span></span></span></span>, hence shrinks the set of things one "can" do. Abilities are therefore <em>graded by how much you hold fixed</em>, and there is a whole scale of readings:</p>
+<ul>
+<li><strong>Physical laws only:</strong> "was such an action physically possible at all?"
+Under determinism: almost always <strong>true</strong>.</li>
+<li><strong>Laws + agent's general capacities:</strong> "did she have the skill?"
+(<em>general ability</em>). Under determinism: typically <strong>true</strong>.</li>
+<li><strong>Laws + capacities + local circumstances:</strong> "did she have skill <em>and</em>
+opportunity?" (<em>specific ability</em>). Under determinism: often <strong>true</strong>.</li>
+<li><strong>Laws + circumstances + agent's actual desires/deliberation:</strong> "would she
+have, had she chosen?" (<em>conditional</em>). Under determinism: typically <strong>true</strong>.</li>
+<li><strong>Laws + complete state of the world at <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span>:</strong> "was the future branching at
+<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span>?" (<em>categorical leeway</em>). Under determinism: necessarily <strong>false</strong>.</li>
+<li><strong>Laws + complete state of the world at <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7651em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">0</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel amsrm">⋘</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6151em;"></span><span class="mord mathnormal">t</span></span></span></span>:</strong> "was it open before she
+was born?" (<em>ultimacy</em>). Under determinism: necessarily <strong>false</strong>.</li>
+</ul>
+<p>Read this progression as the whole debate in miniature. <strong>The incompatibilist's "could" takes a maximal modal base; the compatibilist's takes a restricted one.</strong> Under determinism the maximal base yields a singleton — <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop op-symbol small-op" style="position:relative;top:0em;">⋂</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.1076em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">tot</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.02691em;">w</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord mathnormal" style="margin-right:0.02691em;">w</span><span class="mclose">}</span></span></span></span> — so <em>every</em> possibility claim collapses to actuality and free will in the leeway sense is not merely absent but <em>impossible</em>. Under any restricted base, determinism changes nothing, because determinism concerns the total state and the restricted base never included it.</p>
+<p>This yields a precise, deflating diagnosis of a great deal of cross-talk:</p>
+<blockquote>
+<p>The compatibilist and the incompatibilist are not disagreeing about which worlds exist, or about the laws, or about what the agent did. They are disagreeing about the value of a contextual parameter in the semantics of <em>can</em>.</p>
+</blockquote>
+<p>It also explains three otherwise puzzling features of the debate. (i) <strong>Both sides feel obviously right</strong>: each is correctly reporting the truth-value of the sentence <em>on its own reading</em>. (ii) <strong>Ordinary usage favours the compatibilist</strong>: the default modal base for a circumstantial "can" in natural language is emphatically <em>not</em> the total state of the universe — no ordinary speaker computes ability by exhaustively conditioning on microphysics. (iii) <strong>Philosophical reflection favours the incompatibilist</strong>: when we ask whether the alternative was <em>really, really</em> open, we are pressured toward the maximal base, because any restriction looks like cheating — like ignoring some of the facts.</p>
+<p>Note carefully what this diagnosis does <em>not</em> show. It does not show the compatibilist is right because ordinary language is on her side (that would be the paradigm-case fallacy again). It shows that the sentence "she could have done otherwise" has no context-free truth-value, so an argument that switches readings between premises is <strong>equivocal</strong> — and that the substantive question must be posed as: <em>which reading is the one moral responsibility requires?</em></p>
+<h3 id="the-conditional-analysis-and-its-collapse"><a class="header" href="#the-conditional-analysis-and-its-collapse">The conditional analysis and its collapse</a></h3>
+<p>The classical compatibilist made the parameter explicit by <em>analysis</em> rather than by context. Hobbes, Hume, Moore, and Ayer proposed:</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord text"><span class="mord">"</span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="mord"> could have done otherwise"</span></span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel"><span class="mrel">=</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">df</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord">"If </span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="mord"> had chosen (willed, wanted) otherwise, </span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="mord"> would have done otherwise."</span></span></span></span></span></span></p>
+<p>This is a beautiful piece of semantic engineering: it converts a categorical modal into a <strong>counterfactual</strong>, which is compatible with determinism because the antecedent world differs from the actual one and no one has claimed the agent's choice is <em>necessary</em> under all counterfactual suppositions.</p>
+<p>It fails, and its failures are themselves semantic lessons.</p>
+<ul>
+<li><strong>The regress objection (Chisholm, Broad).</strong> The analysans contains "had chosen otherwise," and one may ask whether <em>that</em> was something <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span></span></span></span> could have done. Applying the analysis again yields "if <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span></span></span></span> had chosen to choose otherwise…", and so on. Either the regress is vicious or the analysis presupposes an unanalyzed categorical ability at the level of choosing.</li>
+<li><strong>Lehrer's counterexample.</strong> A man with a pathological aversion to snakes is offered money to pick one up. The counterfactual is <em>true</em> — if he chose to, he would pick it up — yet he plainly <em>cannot</em>, because the phobia makes the choosing impossible. The conditional is true and the ability absent: the analysis is not sufficient.</li>
+<li><strong>Finks and masks.</strong> A wire is <em>live</em> (disposed to conduct when touched) but wired to a "fink" that makes it dead the instant it is touched: the counterfactual "if touched, it would conduct" is false though the disposition is present. A <strong>masked</strong> fragile glass is packed in styrofoam: disposition present, counterfactual false. Since abilities are disposition-like, the same divergence infects them. Conditionals and abilities come apart in both directions.</li>
+</ul>
+<p><strong>New dispositionalism</strong> (<a href="../01-freewill/06-other-positions.html">Vihvelin, Fara</a>) is the modern repair: analyze "could have done otherwise" as the <em>possession of a bundle of dispositions</em> (intrinsic capacity plus opportunity), using contemporary disposition theory to handle finks and masks. Dispositions are had even when unmanifested and even in deterministic worlds — so the categorical form of the ability claim is preserved without categorical branching. Critics (Clarke) reply that the relevant disposition, spelled out carefully, either smuggles in the counterfactual and inherits its problems, or is <em>masked in every deterministic world</em> by the total prior state, which is exactly the incompatibilist's point restated.</p>
+<h3 id="austins-ifs-and-cans-and-the-residual-categorical-can"><a class="header" href="#austins-ifs-and-cans-and-the-residual-categorical-can">Austin's "Ifs and Cans" and the residual categorical "can"</a></h3>
+<p>Austin's objection to the conditional analysis was grammatical and remains one of the sharpest instruments here. "I can if I choose" does not have the logical form "if I choose, I can": the <em>if</em> is not the <em>if</em> of a conditional antecedent but of <em>stipulation</em> or <em>concession</em>. Compare "There are biscuits on the sideboard if you want them" — the biscuits are there regardless. If Austin is right, the ordinary "can" is <strong>categorical</strong>, and the compatibilist's conditional paraphrase misdescribes the very usage it appeals to. Austin's own golfing example — a good putter who misses a short putt — is designed to show that we say "he could have holed it" while conceding that in the exact circumstances he did not and, arguably, would not have.</p>
+<p>Austin's point does not settle the debate either, because a categorical ordinary "can" may still take a restricted modal base. But it blocks the easy compatibilist move of <em>reducing</em> ability to counterfactual, and it shows that the semantics of ability is not straightforwardly hypothetical.</p>
+<h3 id="lewis-and-the-disambiguation-of-able-to-break-a-law"><a class="header" href="#lewis-and-the-disambiguation-of-able-to-break-a-law">Lewis and the disambiguation of "able to break a law"</a></h3>
+<p>Lewis's reply to the <a href="../01-freewill/07-arguments/01-consequence-argument.html">Consequence Argument</a> is a pure exercise in disambiguation, and a model of how semantic care changes an argument's fate. The incompatibilist says: if determinism holds, then had you raised your hand, either the past or a law would have had to be different — and you cannot change the past or break a law. Lewis distinguishes:</p>
+<ul>
+<li><strong>(Strong)</strong> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span></span></span></span> is able to do something such that, <em>if she did it</em>, she would thereby <strong>cause or perform</strong> a law-breaking event.</li>
+<li><strong>(Weak)</strong> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span></span></span></span> is able to do something such that, <em>if she did it</em>, a law <strong>would have been</strong> broken (by something else, earlier — a divergence "miracle" she does not perform).</li>
+</ul>
+<p>Lewis grants that (Strong) is incredible and denies we ever have it; he claims free action requires only (Weak), which is innocuous. The nearest world where you raise your hand is one where a tiny divergence miracle occurred just before; you do not <em>break</em> a law, you merely act such that the counterfactual world containing your act contains a small prior divergence. Whether this is a genuine distinction or a distinction without a difference is still argued — but the shape of the reply is unmistakable: an argument that looked metaphysically overwhelming turns out to depend on which of two readings of a modal predicate is in play.</p>
+<h3 id="the-semantics-of-up-to-us-van-inwagens-n"><a class="header" href="#the-semantics-of-up-to-us-van-inwagens-n">The semantics of "up to us": van Inwagen's <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span></span></span></span></a></h3>
+<p>The <a href="../01-freewill/07-arguments/01-consequence-argument.html">Consequence Argument</a> is formulated with an operator</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Np</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:=</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord text"><span class="mord">"</span><span class="mord mathnormal">p</span><span class="mord">, and no one has, or ever had, any choice about whether </span><span class="mord mathnormal">p</span><span class="mord">."</span></span></span></span></span></span></p>
+<p>The argument's force comes from a transfer rule,</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.05278em;">β</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.3074em;vertical-align:-0.8804em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">Nq</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">Np</span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="mopen">(</span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⊃</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">q</span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span></span></span></span></span></p>
+<p>which lets powerlessness propagate along entailment from the remote past and the laws to today's actions. The rule <em>looks</em> self-evident. But McKay and Johnson showed that <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.05278em;">β</span></span></span></span> (given the uncontroversial rule <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span></span></span></span>: from <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8694em;vertical-align:-0.1944em;"></span><span class="mord amsrm">□</span><span class="mord mathnormal">p</span></span></span></span> infer <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">Np</span></span></span></span>) entails <strong>agglomeration</strong>:</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:2.2963em;vertical-align:-0.936em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="mopen">(</span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">∧</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">q</span><span class="mclose">)</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">Np</span><span class="mpunct">,</span><span class="mspace" style="margin-right:1em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">Nq</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.936em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span></span></span></span></span></p>
+<p>and agglomeration has counterexamples. Let <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span> = "the coin does not land heads" and <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">q</span></span></span></span> = "the coin does not land tails," where I choose not to toss the coin at all. I have no choice about either conjunct taken singly (each is true and nothing I can do makes it false — I can only make the <em>other</em> one false by tossing). But I <em>do</em> have a choice about the conjunction: by tossing, I falsify it. So agglomeration fails, so <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.05278em;">β</span></span></span></span> is invalid, so the argument as stated is unsound.</p>
+<p>Van Inwagen and others have since offered repaired operators (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.05278em;">β</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0528em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> formulated with "<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span></span></span></span> can render false") and this is an active area. The philosophical point for present purposes is the meta-point: <strong>the most rigorous argument in the free-will literature turns out to hinge on the exact truth-conditions of an idiom of ordinary English</strong> — "having a choice about" — and on which inference rules that idiom validates. That is a semantic question, settled (if at all) by careful modal logic, not by physics.</p>
+<h3 id="frankfurt-cases-as-a-semantic-wedge"><a class="header" href="#frankfurt-cases-as-a-semantic-wedge">Frankfurt cases as a semantic wedge</a></h3>
+<p><a href="../01-freewill/07-arguments/02-frankfurt-cases.html">Frankfurt cases</a> are usually presented as metaphysics, but their effect on the debate is largely terminological. Suppose Jones decides to do <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span> on his own, while a neuroscientist Black stands ready to intervene had Jones wavered. Jones could not have done otherwise, yet seems responsible. If that is right, then <strong>"free will" (leeway) and "moral responsibility" (sourcehood) come apart</strong>, and one must decide what to <em>call</em> things.</p>
+<p>Fischer's <strong>semicompatibilism</strong> takes precisely the terminological option: concede the incompatibilist the word "free will" in the leeway sense — grant that determinism may well rule out the ability to do otherwise — and insist that <em>moral responsibility</em> requires only <strong>guidance control</strong> (an appropriately reasons-responsive mechanism that is the agent's own), which determinism leaves intact. This is a clean, honest, and explicitly <em>semantic</em> division of the spoils: it wins the substantive point by relinquishing the word. Whether that is a concession or a victory depends entirely on which word you thought was carrying the normative load.</p>
+<hr />
+<h2 id="part-iii--which-theory-of-meaning-you-hold-changes-what-the-question-is"><a class="header" href="#part-iii--which-theory-of-meaning-you-hold-changes-what-the-question-is">Part III — Which theory of meaning you hold changes what the question <em>is</em></a></h2>
+<p>The <a href="../../../docs/philosophy/07-language/03-theories-overview.html">major theories of meaning</a> are not idle here. Each turns "does free will exist?" into a <em>different</em> question with different evidence and different methods.</p>
+<h3 id="descriptivism-and-the-ramseylewis-method"><a class="header" href="#descriptivism-and-the-ramseylewis-method">Descriptivism and the Ramsey–Lewis method</a></h3>
+<p>If the meaning of a folk-theoretical term is given by the <strong>descriptions</strong> the folk associate with it, then the natural method is to write down the folk theory of free will, conjoin its platitudes into a single sentence <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">T</span><span class="mopen">[</span><span class="mord text"><span class="mord">free will</span></span><span class="mclose">]</span></span></span></span>, and <strong>Ramsify</strong>: replace the term by a variable and existentially quantify,</p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∃</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">T</span><span class="mopen">[</span><span class="mord mathnormal">x</span><span class="mclose">]</span><span class="mord">.</span></span></span></span></span></p>
+<p>Free will then <em>is</em> the unique occupant of that role, if there is one. This "Canberra plan" treatment yields a sharp trichotomy — and, remarkably, the trichotomy <em>is</em> the map of positions:</p>
+<ul>
+<li><strong>Uniquely and fully realized:</strong> "free will" refers; folk theory true.
+Yields <strong>libertarianism</strong> if the role includes indeterministic origination and
+it is filled.</li>
+<li><strong>Nearly realized</strong> (core platitudes true, some false): reference secured with
+charity; folk theory approximately true. Yields <strong>compatibilism</strong>: the realizer
+is a compatibilist capacity.</li>
+<li><strong>Radically unrealized:</strong> reference fails. Yields <strong>error theory</strong>:
+<a href="../01-freewill/05-hard-incompatibilism.html">hard incompatibilism</a> or
+<a href="../01-freewill/06-other-positions.html">illusionism</a>.</li>
+<li><strong>Unrealized but a good successor exists:</strong> reference should be <em>reassigned</em>.
+Yields <strong><a href="../01-freewill/06-other-positions.html">revisionism</a></strong> (Vargas).</li>
+</ul>
+<p>The interesting work is in the second entry. Whether a <em>near</em>-realizer counts as the referent is a question in the theory of reference, not in metaphysics — and it is the same question as whether Newtonian "mass" referred (to relativistic rest mass, roughly: yes) while "phlogiston" did not (no). The precedents are genuinely mixed, which is why "we discovered free will is X" and "we discovered there is no free will" can both be defensible reports on the <em>same</em> discovery. Compare: we say the <em>sun does not really rise</em> (revision of theory, retention of talk) but also that <em>there are no witches</em> (elimination). What separates the cases is roughly whether the <strong>core causal-explanatory role</strong> survives, or only the surface phenomenology. Free will sits uncomfortably between: the <em>control</em> role survives; the <em>ultimate origination</em> role does not.</p>
+<h3 id="externalism-and-the-causalhistorical-theory"><a class="header" href="#externalism-and-the-causalhistorical-theory">Externalism and the causal–historical theory</a></h3>
+<p>If "free will" behaves like a <strong>natural-kind term</strong> — reference fixed by an initial baptism and a causal chain, with a <strong>division of linguistic labour</strong> — then the folk's descriptions can be <em>wholly wrong</em> while the term still refers. "Water" referred to H₂O before anyone knew any chemistry; "Gödel" would refer to Gödel even if everything you believe about him were false. On this model, we baptized a phenomenon we encounter from the inside — deliberating, choosing, being the locus of decision — and its <strong>real nature</strong> is a discovery for psychology and neuroscience, not for conceptual analysis. Folk intuitions about determinism are then simply irrelevant, exactly as folk intuitions about the divisibility of water were.</p>
+<p>Two objections make this the minority reading. First, "free will" is not obviously a natural-kind term; it may be a <strong>normative</strong> or <strong>functional</strong> term, whose reference is fixed by what it is <em>supposed to do</em> (license desert) rather than by an underlying essence. Second, the "baptism" is suspiciously theory-laden: what was ostended was arguably not a capacity at all but a <em>feeling</em> of openness, which — as <a href="../../general/04-free-will.html">the introduction notes</a> — would be phenomenologically identical whether or not the openness is real. A baptism performed on an illusion does not fix reference to anything.</p>
+<p>Still, the externalist framing generates the sharpest available thought experiment. <strong>A Twin Earth for freedom:</strong> imagine a community physically like ours whose world is deterministic and one whose world contains agent-causal powers, both using "free will" identically. Do their words mean the same? If yes, the concept is not sensitive to the underlying metaphysics and compatibilism is nearly trivially right. If no, then our own word's content depends on which world <em>we</em> are in — and we may not know what we mean until physics tells us.</p>
+<h3 id="use-practice-and-the-strawsonian-inversion"><a class="header" href="#use-practice-and-the-strawsonian-inversion">Use, practice, and the Strawsonian inversion</a></h3>
+<p>On a <strong>use</strong> theory — the later Wittgenstein's "the meaning of a word is its use in the language" — the question "what does 'free' mean?" becomes "what is the practice in which this word does work?" And the answer is not description but <strong>exculpation and appraisal</strong>: "freely" is the word we use when <em>no excuse applies</em>.</p>
+<p>This is what makes P. F. Strawson's "Freedom and Resentment" a contribution to semantics as much as to ethics. Strawson's move is to treat the <strong>reactive attitudes</strong> — resentment, gratitude, indignation, guilt — as the primary phenomenon, and freedom-talk as <em>internal</em> to that practice rather than as an external justification of it. The demand "show me that he was <em>really</em> free, in a sense that vindicates my resentment from outside the practice" is then a demand the practice never had to meet, because that is not the word's job.</p>
+<p>Two things follow. <strong>First, an inferentialist reading of "free":</strong> the content of "she acted freely" is exhausted by its inferential role — what licenses asserting it (absence of excusing conditions) and what may be inferred from it (the appropriateness of reactive attitudes, desert, sanction). On this reading determinism is inert unless it is itself an excusing condition, and Strawson denies it is, since excuses work case-by-case. <strong>Second, a near-expressivist reading:</strong> "he did it freely" may be less a description of a causal structure than a <em>licensing move</em> — the granting of standing to blame. If freedom ascriptions are not fundamentally truth-apt descriptions, then "does free will exist?" is a category mistake in the way "does the illegality of murder exist?" is: the practice is real; there is no further item.</p>
+<p>The obvious rejoinder is that the practice can be <strong>unjustified</strong> even if it is real and internally coherent. Slavery, trial by ordeal, and witch-hunting were all practices with internal criteria. Pointing out that "free" earns its meaning inside our responsibility practices does not show those practices are legitimate — and legitimacy, not meaning, is what the <a href="../01-freewill/05-hard-incompatibilism.html">skeptic</a> is challenging.</p>
+<h3 id="verificationism-manifestation-and-the-libertarians-burden"><a class="header" href="#verificationism-manifestation-and-the-libertarians-burden">Verificationism, manifestation, and the libertarian's burden</a></h3>
+<p>A Dummettian argument, transplanted from the <a href="../../logic/04-intuitionistic-logic.html">intuitionist's case</a> against classical truth-conditions, bites hard on libertarianism.</p>
+<p>Meaning, on the manifestation requirement, must be exhibited in use: a speaker's grasp of a sentence's content must show up in what she does with it. Now consider the <a href="../01-freewill/04-libertarianism.html">libertarian's</a> key claim — that this choice was <em>undetermined yet controlled by the agent</em>, not merely random. What observation, experiment, introspective report, or inference would distinguish a world where this obtains from a world where the choice was merely a chance event downstream of neural noise? The luck objection is usually posed as a metaphysical worry (<em>indeterminism doesn't give you control</em>). The Dummettian version is worse: if nothing whatsoever could manifest the difference, the claim to have grasped a <em>content</em> here is in doubt. Agent-causation, on this line, is not false but <strong>contentless</strong> — a phrase with grammar but no assertibility conditions.</p>
+<p>Libertarians have replies (the difference is a difference in <em>causal structure</em>, not in evidence; verificationism proves too much, deleting most of metaphysics along with this). But the challenge sets the libertarian a distinctively semantic task that is easy to overlook: not just <em>defend</em> agent-causation, but say what it <em>means</em>.</p>
+<h3 id="deflationism-and-semantic-ascent"><a class="header" href="#deflationism-and-semantic-ascent">Deflationism and semantic ascent</a></h3>
+<p>Finally, note a structural point from the <a href="../../../docs/philosophy/07-language/03-theories-overview.html">theory of meaning</a>. If truth is <strong>deflationary</strong>, then "It is true that she acted freely" adds nothing to "She acted freely," and there is no substantive property of truth for a truth-conditional semantics of "free" to exploit; meaning must come from use, which pushes toward the Strawsonian and inferentialist options above. If truth is <strong>substantive</strong>, a truth-conditional account of freedom ascriptions is viable, and the question of which worldly condition makes them true is real. The choice of theory of truth is not independent of the choice of theory of freedom.</p>
+<hr />
+<h2 id="part-iv--the-ledger-definitions-and-the-verdicts-they-force"><a class="header" href="#part-iv--the-ledger-definitions-and-the-verdicts-they-force">Part IV — The ledger: definitions and the verdicts they force</a></h2>
+<p>Here is the central claim of this remark made concrete. Below, each numbered entry is a candidate definition of "<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span></span></span></span> acted with free will in doing <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal">A</span></span></span></span>." The verdicts are not <em>arguments</em> about the world; they are <strong>entailments of the definition</strong>, given the standard background assumptions.</p>
+<ol>
+<li><strong>Classical compatibilism.</strong> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span></span></span></span> did what she wanted; nothing external prevented
+her (<strong>Hobbes, Hume</strong>). <strong>Determinism:</strong> compatible.
+<strong>Instantiation:</strong> yes, routinely.</li>
+<li><strong>Classical compatibilism.</strong> Had <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span></span></span></span> chosen otherwise, she would have done
+otherwise (<strong>conditional analysis, Moore, Ayer</strong>). <strong>Determinism:</strong> compatible.
+<strong>Instantiation:</strong> yes.</li>
+<li><strong><a href="../01-freewill/06-other-positions.html">New dispositionalism</a>.</strong> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span></span></span></span> had the
+<em>bundle of dispositions</em> (capacity + opportunity) to do otherwise
+(<strong>Vihvelin, Fara</strong>). <strong>Determinism:</strong> compatible. <strong>Instantiation:</strong> yes.</li>
+<li><strong>Hierarchical compatibilism.</strong> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span></span></span></span>'s effective first-order desire accorded with
+her second-order volition (<strong>Frankfurt</strong>). <strong>Determinism:</strong> compatible.
+<strong>Instantiation:</strong> often.</li>
+<li><strong>Semicompatibilism.</strong> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span></span></span></span> acted from <em>her own</em>, moderately <strong>reasons-responsive</strong>
+mechanism (<strong>Fischer–Ravizza</strong>). <strong>Determinism:</strong> compatible.
+<strong>Instantiation:</strong> usually.</li>
+<li><strong>Deep-self compatibilism.</strong> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span></span></span></span>'s act flowed from her deep self / real self /
+values (<strong>Watson, Wolf</strong>). <strong>Determinism:</strong> compatible. <strong>Instantiation:</strong> often.</li>
+<li><strong>Strawsonian compatibilism.</strong> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span></span></span></span> was an appropriate target of the
+<strong>reactive attitudes</strong> (<strong>P. F. Strawson</strong>). <strong>Determinism:</strong> compatible.
+<strong>Instantiation:</strong> yes.</li>
+<li><strong>Leeway incompatibilism.</strong> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span></span></span></span> could have done otherwise, <strong>holding the entire
+past and the laws fixed</strong>. <strong>Determinism:</strong> incompatible.
+<strong>Instantiation:</strong> only if indeterminism.</li>
+<li><strong>Source incompatibilism, <a href="../01-freewill/04-libertarianism.html">libertarianism</a>.</strong>
+<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span></span></span></span> was the <strong>ultimate source</strong> of the act: nothing outside <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span></span></span></span> is a sufficient
+cause of it. <strong>Determinism:</strong> incompatible.
+<strong>Instantiation:</strong> only with agent-causation.</li>
+<li><strong>Event-causal libertarianism.</strong> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span></span></span></span> is <strong>ultimately responsible</strong>: she is
+responsible for the character from which she acted (<strong>Kane's UR</strong>).
+<strong>Determinism:</strong> incompatible.
+<strong>Instantiation:</strong> requires undetermined "self-forming actions".</li>
+<li><strong>Agent-causal libertarianism.</strong> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span></span></span></span>, <em>qua substance</em>, caused the decision
+without being caused to do so (<strong>Chisholm, O'Connor</strong>).
+<strong>Determinism:</strong> incompatible. <strong>Instantiation:</strong> contested; obscure.</li>
+<li><strong><a href="../01-freewill/05-hard-incompatibilism.html">Hard incompatibilism</a>.</strong> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span></span></span></span> had
+the control required for <strong>basic desert</strong> (<strong>Pereboom's stipulation</strong>).
+<strong>Determinism:</strong> answer left open. <strong>Instantiation:</strong> argued <strong>no</strong>, either way.</li>
+<li><strong>Luck-based skepticism.</strong> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span></span></span></span> was not subject to any <em>luck</em>, constitutive or
+present, that undermines her authorship (<strong>Levy</strong>).
+<strong>Determinism:</strong> irrelevant. <strong>Instantiation:</strong> no.</li>
+<li><strong>Impossibilism.</strong> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span></span></span></span> is <em>causa sui</em>, the ultimate author of herself
+(<strong>Galen Strawson's regress</strong>). <strong>Determinism:</strong> incompatible.
+<strong>Instantiation:</strong> <strong>impossible in principle</strong>.</li>
+<li><strong>Measurement independence (<em>no bearing on the debate</em>).</strong> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span></span></span></span>'s choice was not
+a function of prior information available in its past light-cone
+(<strong>Conway–Kochen "free will theorem," Bell's "free choice"</strong>).
+<strong>Determinism:</strong> incompatible by construction.
+<strong>Instantiation:</strong> yes, if QM is right.</li>
+<li><strong>Legal/forensic freedom.</strong> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span></span></span></span> acted voluntarily, knowingly, and with capacity:
+the <strong>legal</strong> standard. <strong>Determinism:</strong> compatible. <strong>Instantiation:</strong> yes.</li>
+<li><strong><a href="../01-freewill/06-other-positions.html">Revisionism</a>.</strong> The concept we <em>ought</em>
+to adopt, given our aims (<strong>Vargas</strong>). <strong>Determinism:</strong> compatible by design.
+<strong>Instantiation:</strong> yes, by design.</li>
+</ol>
+<p>The positions attached to the entries reproduce the entire <a href="../01-freewill/01-introduction.html">map of positions</a> with no metaphysical input at all. That is the sense in which the free-will debate is <em>substantially</em> — though not <em>only</em> — a debate about definitions.</p>
+<p>Several features of the ledger deserve comment.</p>
+<p><strong>Definitions 8–11 are guaranteed to fail under determinism</strong>, and 14 is guaranteed to fail <em>simpliciter</em>. Galen Strawson's <strong>Basic Argument</strong> is worth isolating because it is the purest case of a definition doing all the work: to be truly responsible for what you do you must be responsible for how you are; to be responsible for how you are you must have chosen to be that way; that choice must have issued from how you already were; regress. The argument is valid, and its conclusion — that true responsibility is <strong>logically impossible</strong>, in <em>any</em> world, determined or not — follows from building <em>causa sui</em> into the definition. Whether that is a discovery of an impossibility or a demonstration that the definition is too strong to be the operative one is not a question the argument itself can answer. When a definition entails that its own satisfaction is impossible in all possible worlds, we face a genuine choice between an impossibility result and a <em>reductio</em> of the definition.</p>
+<p><strong>Definition 15 is a trap worth flagging explicitly.</strong> "Free" in the Conway–Kochen theorem and in the "free choice" / measurement-independence assumption of <a href="03-philosophy-of-bells-theorem.html">Bell's theorem</a> is a <em>stipulated statistical notion</em>: the setting choice is probabilistically independent of the hidden variables, i.e. not a function of information in the past light cone. This is a technically precise, entirely legitimate use of the word which has <strong>no implications whatever</strong> for whether human choices are morally free — a randomizer chip satisfies it perfectly, and a compatibilist agent may fail it while being paradigmatically free. Yet the coincidence of vocabulary regularly produces the claim that physics has "proved free will." It has not; it has proved something about a differently-defined predicate that happens to share a name. This is definitional equivocation in its purest observable form, and it is a useful calibration case: if you can see why the physics result is irrelevant, you can see how much of the philosophical debate has the same structure.</p>
+<p><strong>Definition 12 is methodologically the most sophisticated</strong>, and deserves emphasis. Pereboom does not define free will by its <em>intrinsic</em> features at all; he defines it by its <strong>normative role</strong>: free will is <em>whatever control in action is required for basic-desert moral responsibility</em>. This is a <strong>functional definition</strong> with the role specified in advance, and it is designed precisely to <em>immunize the debate against verbal dispute</em>. Once free will is defined this way, one cannot win by proposing a weaker analysis; one must show that the weaker analysis suffices <em>for the role</em>. This is the right way to state the question, and Part VI returns to it.</p>
+<h3 id="the-same-argument-different-definitions"><a class="header" href="#the-same-argument-different-definitions">The same argument, different definitions</a></h3>
+<p>To see the mechanism at work, run the <a href="../01-freewill/07-arguments/01-consequence-argument.html">Consequence Argument</a> under different readings. Its skeleton:</p>
+<ol>
+<li>If determinism is true, our acts are consequences of the remote past and the laws.</li>
+<li>We have no choice about the remote past or the laws.</li>
+<li>If we have no choice about <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span>, and no choice about <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7335em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⊃</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">q</span></span></span></span>, we have no choice about <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">q</span></span></span></span>.</li>
+<li><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6922em;"></span><span class="mrel amsrm">∴</span></span></span></span> We have no choice about our acts.</li>
+</ol>
+<ul>
+<li><strong>Maximal-modal-base impossibility (def. 8):</strong> reading "no choice about" this
+way makes the argument <strong>sound but question-begging</strong>: premise 2 already encodes
+the conclusion for every proposition whatever.</li>
+<li><strong>Conditional/dispositional (defs. 2–3):</strong> on this reading of "no choice about,"
+<strong>premise 2 is fine, premise 3 fails</strong>: conditional abilities don't transfer
+across entailment.</li>
+<li><strong>Van Inwagen's <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span></span></span></span>:</strong> on this reading of "no choice about,"
+<strong>premise 3 (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.05278em;">β</span></span></span></span>) is invalid</strong> (McKay–Johnson agglomeration failure);
+needs repair.</li>
+<li><strong>Guidance control (def. 5):</strong> read responsibility this way and the argument is
+<strong>sound but harmless</strong>: grants the conclusion about leeway, denies it touches
+responsibility.</li>
+<li><strong>Normative role (def. 12):</strong> define free will this way and the argument is
+<strong>incomplete</strong>: needs the further premise that leeway is what desert requires.</li>
+</ul>
+<p>The argument does not have a truth-value until the vocabulary is fixed. That is not a criticism of it; van Inwagen's contribution was precisely to make the vocabulary explicit enough that this could be seen.</p>
+<hr />
+<h2 id="part-v--what-kind-of-semantic-disagreement-is-this"><a class="header" href="#part-v--what-kind-of-semantic-disagreement-is-this">Part V — What <em>kind</em> of semantic disagreement is this?</a></h2>
+<p>Saying "it's a semantic dispute" is not yet an analysis. There are several distinct semantic phenomena, and they make different predictions. This is where the discussion usually stops too early.</p>
+<ul>
+<li><strong>Lexical ambiguity:</strong> two unrelated meanings share a form (like <em>bank</em>).
+We should hear a zeugma in conjunctions; speakers should notice the shift.
+We mostly don't. <strong>Unlikely.</strong></li>
+<li><strong>Polysemy:</strong> related senses on a common core (<em>free from constraint</em> /
+<em>free to originate</em>). Senses should be systematically related and coactivated;
+borderline blends common. <strong>Plausible.</strong></li>
+<li><strong>Context-sensitivity (contextualism):</strong> one meaning, a parameter (modal base)
+fixed by context. Verdicts should shift with conversational setup, salience of
+alternatives, stakes. <strong>Well supported.</strong></li>
+<li><strong>Vagueness:</strong> a determinate meaning with borderline cases. Sorites series should
+exist (degrees of coercion, addiction, manipulation), and they do.
+<strong>Clearly partly true.</strong></li>
+<li><strong>Open texture (Waismann):</strong> the concept was never made determinate for <em>this</em>
+case. No fact of the matter about deterministic worlds; the question is a
+<em>decision</em>, not a discovery. <strong>Serious contender.</strong></li>
+<li><strong>Essentially contested concept:</strong> an evaluative concept whose correct
+application is internal to a normative dispute. Disagreement is permanent,
+rational, and not resolvable by more data. <strong>Fits the sociology.</strong></li>
+<li><strong>Semantic indeterminacy / supervaluation:</strong> several admissible precisifications;
+"free will exists" is neither true nor false. Some claims are <em>super</em>true
+(the coerced are unfree) while the theoretical claim is truth-valueless.
+<strong>Elegant, deflating.</strong></li>
+</ul>
+<p>The <strong>contextualist</strong> and <strong>open-texture</strong> diagnoses are the two most illuminating.</p>
+<p><strong>Contextualism</strong> predicts what we observe: the very same case elicits opposite verdicts depending on framing. It also predicts that neither party is making an error — a striking feature of a debate in which extremely careful people have failed to converge for two thousand years. Its cost is that it makes "does free will exist?" ill-formed as asked, in the way "is this tall?" is ill-formed without a comparison class.</p>
+<p><strong>Open texture</strong> — Waismann's observation that empirical concepts have no exhaustive definition and will meet cases their use never anticipated — may be the most honest description of the situation. The folk concept of freedom was forged in a social practice of excusing and blaming. That practice never needed to take a stand on universal causal determinism; it needed to distinguish the coerced from the willing. When we ask it to rule on determinism, we are asking a tool to answer a question it was not shaped to answer. There may simply be <strong>no fact of the matter</strong> about whether the folk concept applies in a deterministic world — in which case the correct response is not analysis but <strong>decision</strong>: we must <em>choose</em> an extension, and the grounds for the choice will be normative, not descriptive. That is exactly the <a href="../01-freewill/06-other-positions.html">revisionist's</a> starting point, arrived at from the philosophy of language.</p>
+<h3 id="the-evidence-from-experimental-philosophy"><a class="header" href="#the-evidence-from-experimental-philosophy">The evidence from experimental philosophy</a></h3>
+<p>If the question is partly about the folk concept, then the folk concept is an empirical matter, and it has been studied. The findings are instructive precisely because they are messy.</p>
+<ul>
+<li><strong>Baseline folk compatibilism.</strong> Nahmias and colleagues found that when ordinary subjects are given a concrete deterministic scenario — a supercomputer that can predict everything, or a world rerun from identical initial conditions — a majority still judge the agent free and blameworthy. The folk are not, as often assumed, tacit libertarians.</li>
+<li><strong>The abstract/concrete divergence.</strong> Nichols and Knobe found a systematic reversal: asked <em>abstractly</em> ("in a fully deterministic universe, is anyone morally responsible?") most say <strong>no</strong>; asked about a <em>concrete</em>, emotionally engaging case (a man who murders his family) most say <strong>yes</strong>. Same metaphysics, opposite verdicts. Each side reads this as the other's error: incompatibilists say the concrete case triggers an <em>affective performance error</em> that overrides competence; compatibilists say the abstract case triggers over-generalization and a failure to represent the scenario properly.</li>
+<li><strong>Bypassing.</strong> Murray and Nahmias present evidence that many subjects who deny freedom under determinism have actually <em>misread</em> determinism as <strong>bypassing</strong> — as the claim that beliefs, desires, and deliberation are causally <em>irrelevant</em>, i.e. as fatalism rather than determinism. Control for bypassing and the incompatibilist verdicts substantially shrink. This is a semantic finding about the <em>stimulus</em>, not the concept: the folk may be excellent judges of freedom and poor readers of philosophers' prose.</li>
+<li><strong>Cross-cultural stability with local variance.</strong> Sarkissian and colleagues found the abstract/concrete pattern replicating across the US, India, Hong Kong, and Colombia — suggesting a shared underlying structure — while other work finds within-culture variance in whether determinism is treated as excusing.</li>
+</ul>
+<p>What should we conclude? Not "the folk are compatibilists," and not "the folk are incompatibilists." The defensible conclusion is that <strong>the folk concept is not univocal</strong>: it contains both a control/excuse component (compatibilist-friendly) and an origination/openness component (incompatibilist-friendly), and which one drives a judgment depends on framing, affect, and abstraction. That is the empirical signature of <strong>polysemy plus context-sensitivity</strong> — precisely the diagnosis Part V's taxonomy favours. It also means that no amount of survey data can settle the philosophical question: if the concept is internally divided, appeals to "what we ordinarily mean" cannot adjudicate, because we ordinarily mean both.</p>
+<h3 id="conceptual-history-and-cross-linguistic-evidence"><a class="header" href="#conceptual-history-and-cross-linguistic-evidence">Conceptual history and cross-linguistic evidence</a></h3>
+<p>A further body of evidence bears on whether "free will" names a stable, language-independent concept at all.</p>
+<ul>
+<li><strong>Aristotle has no term for "free will."</strong> He discusses what is "<strong>up to us</strong>" (<em>ἐφ' ἡμῖν</em>, <em>eph' hēmin</em>), the voluntary (<em>ἑκούσιον</em>), and choice (<em>προαίρεσις</em>) — a vocabulary of <em>voluntariness and responsibility</em> that does not raise the question of causal determination at all. The determinism question enters with the <strong>Stoics</strong> and their critics, and with the Epicurean <em>clinamen</em> (the atomic swerve).</li>
+<li><strong>"Free will" as a late construction.</strong> Michael Frede argues that a recognizable notion of <em>a free will</em> emerges only with later Stoicism (Epictetus' <em>προαίρεσις</em> as an inviolable inner faculty), and Albrecht Dihle argues that the <em>will</em> as a distinct faculty is essentially an <strong>Augustinian</strong> development. The Latin <strong>liberum arbitrium voluntatis</strong> — literally "the free judgment of the will" — is a theological coinage, forged in the context of sin, grace, and theodicy, not physics. The Greek patristic <strong>αὐτεξούσιον</strong> ("self-determining," "having authority over oneself") is a parallel formation.</li>
+<li><strong>The concept is a package.</strong> If "free will" is a term assembled for a <em>theological</em> problem (how can a good God's creatures be culpable?) and later repurposed for a <em>physical</em> one (how can law-governed matter be culpable?), then some of its friction may be the residue of a different job. The libertarian requirement of <em>ultimate origination</em> looks much more natural in a framework where the alternative is God's responsibility for sin than in one where the alternative is the Big Bang's.</li>
+<li><strong>Other traditions lack a straightforward counterpart.</strong> Classical Chinese has no native term corresponding to "free will"; the modern 自由意志 is a loan-translation formed in the nineteenth century. Classical Indian and Buddhist thought analyzes action through <em>karma</em> and dependent origination without posing our dilemma in our terms, though it has rich resources on autonomy and on the conditions of culpability. Cross-cultural work here must be handled carefully — absence of a lexical item is not absence of the concept — but the pattern is at least suggestive that our framing is contingent.</li>
+</ul>
+<p>None of this shows the problem is unreal. Contingently-arrived-at concepts can carve nature well ("gene," "entropy"). But it undercuts the assumption, common in the debate, that we are analyzing a concept with a determinate, timeless content that careful reflection will reveal.</p>
+<hr />
+<h2 id="part-vi--is-it-merely-verbal-the-residue-and-the-regress-beneath-it"><a class="header" href="#part-vi--is-it-merely-verbal-the-residue-and-the-regress-beneath-it">Part VI — Is it merely verbal? The residue, and the regress beneath it</a></h2>
+<p>Hume already suspected the dispute was "merely verbal" — a dispute of words rather than of things. Many since have agreed. The claim needs to be tested, not asserted.</p>
+<h3 id="a-test-for-verbal-disputes"><a class="header" href="#a-test-for-verbal-disputes">A test for verbal disputes</a></h3>
+<p>Chalmers' <strong>method of elimination</strong> offers a usable procedure:</p>
+<ol>
+<li><strong>Bar the disputed term.</strong> Forbid both parties from using "free," "free will," "could have done otherwise," "up to."</li>
+<li><strong>Try to state the disagreement in the remaining vocabulary.</strong> If the disagreement cannot even be stated, it is <em>broadly verbal</em>.</li>
+<li><strong>If it can be stated, the residue is the real dispute.</strong></li>
+</ol>
+<p>Apply this. Ban the vocabulary and ask a compatibilist and an incompatibilist to describe a determined agent who deliberates well, is not coerced, is responsive to reasons, and murders someone. Both will agree on:</p>
+<ul>
+<li>the neural and psychological mechanism, its reasons-responsiveness, the absence of coercion, hypnosis, or compulsion;</li>
+<li>that the total prior state plus the laws entails the act;</li>
+<li>that no alternative was compossible with that total state;</li>
+<li>that the agent's character was itself the product of unchosen genes and upbringing;</li>
+<li>that incapacitation, deterrence, and reform are legitimate aims of intervention.</li>
+</ul>
+<p>Much of the alleged disagreement evaporates at step 2 — evidence that a real portion of the dispute <em>is</em> verbal. But not all. Two questions <em>appear</em> to remain statable and contested:</p>
+<blockquote>
+<p><strong>(A)</strong> Does this agent <strong>deserve</strong> suffering — is it <em>intrinsically</em> good, as a matter of justice and independent of any further benefit, that harm come to her because of what she did?</p>
+<p><strong>(B)</strong> Are the <strong>reactive attitudes</strong> — resentment, indignation, guilt — <em>fitting</em> responses to her, or merely useful ones?</p>
+</blockquote>
+<p>Neither question uses the word "free." Both look substantive; both are certainly contested; and one's answers have consequences for punishment, for how we treat one another, and for how we regard ourselves. It is tempting to declare this <strong>the residue</strong> — normative rather than semantic, and immune to disambiguation — and to stop.</p>
+<p>That is too quick, in three distinct ways.</p>
+<h3 id="why-the-test-does-not-reach-bedrock"><a class="header" href="#why-the-test-does-not-reach-bedrock">Why the test does not reach bedrock</a></h3>
+<p><strong>1. Neither party need accept the restatement.</strong> The test presupposes an agreed criterion of <em>when a dispute has been correctly restated</em>, and there is none. Each of the main positions can reasonably refuse (A) and (B):</p>
+<ul>
+<li>The agent-causal <a href="../01-freewill/04-libertarianism.html">libertarian</a> may say that what he was asserting is a claim about <strong>authorship</strong> — that he, and not the initial conditions of the universe, is the origin of his acts. Desert matters to him <em>derivatively</em>. To be told that his thesis "really" concerns whether it is good that harm come to wrongdoers is to have his position translated into an opponent's idiom and then handed back as though it were neutral.</li>
+<li>The <strong>Strawsonian</strong> rejects (B)'s presupposition outright. "Fitting rather than merely useful" demands an external, practice-transcendent standpoint from which the reactive attitudes could be validated or convicted; the entire point of "Freedom and Resentment" is that there is no such standpoint. For him (B) is not contested but <strong>ill-formed</strong>, so offering it as the residue begs the question against him.</li>
+<li>Many <a href="../01-freewill/02-compatibilism.html">compatibilists</a> and semicompatibilists deny that <strong>basic desert</strong> — "intrinsically good, independent of any benefit, that harm come to her" — is a coherent notion at all, rather than a relic of a theological problem about divine justice. If it is incoherent, (A) is not the residue but a defective question, and the surviving dispute lies elsewhere: in standing to blame, answerability, or the conditions of accountability.</li>
+<li>The <a href="../01-freewill/05-hard-incompatibilism.html">hard incompatibilist</a>, by contrast, will accept (A) enthusiastically. That asymmetry is the tell. (A) is drawn from <em>one position's</em> framing of what matters; the parties who share that framing find the restatement illuminating and the parties who do not find it tendentious. "Neutral vocabulary" is not something the test supplies; it is something the test assumes.</li>
+</ul>
+<p><strong>2. The bar-list is an unprincipled parameter.</strong> Nothing in the method says which terms to forbid. We banned "free," "could," "up to" — and left "deserve," "fitting," "intrinsically," "justice," "good." Lengthen the list and the residue shrinks toward nothing; shorten it and the original dispute returns verbatim. A procedure whose verdict depends on a freely chosen parameter is not a decision procedure — and this is structurally the <em>same</em> defect diagnosed in Part II. There, the work was done by an unjustified choice of <strong>modal base</strong>; here, by an unjustified choice of <strong>bar-list</strong>. Any principled justification of the list would have to appeal to which notions are fundamental, or best understood, or least theory-laden — which is contested metaphysics and epistemology, not a test.</p>
+<p><strong>3. The ascent regresses.</strong> Suppose both parties do accept (A). Nothing in the method licenses running it only once. Ban "deserve," and ask what is left. The candidates — <em>is it justified?</em>, <em>is it appropriate?</em>, <em>is it required by justice?</em>, <em>is it fitting?</em> — are contested at least as fiercely as "free" ever was. Ban those too, and what remains is descriptive and normatively inert, at which point the disagreement genuinely cannot be stated and the test's own criterion pronounces it "broadly verbal." So the method returns <em>substantive</em> or <em>verbal</em> depending on how many rounds one chooses to run, which is to say it returns nothing.</p>
+<h3 id="the-metaethical-regress-the-same-analysis-one-level-up"><a class="header" href="#the-metaethical-regress-the-same-analysis-one-level-up">The metaethical regress: the same analysis, one level up</a></h3>
+<p>The deep reason for the regress is that <strong>every diagnosis in Parts I–V transfers to the moral vocabulary.</strong> Ethics is not a floor of settled meanings on which a contested free-will dispute can be grounded; it is another room in the same building, and in metaethics the semantic questions are, if anything, more openly unsettled.</p>
+<ul>
+<li><strong>Trouser-word (content fixed by defeaters):</strong> "Deserves blame" is likewise
+learned through its excuses; <strong>thick</strong> terms (<em>cruel</em>, <em>culpable</em>, <em>callous</em>) fuse
+description and evaluation in a way that resists clean separation.</li>
+<li><strong>Relative modal (truth-value relative to a contextual modal base):</strong> Kratzer's
+analysis is <em>unified</em>: deontic modals use the same machinery with a <strong>normative
+ordering source</strong> in place of a stereotypical one. "She ought to be punished" is
+<em>literally</em> a relative modal, and "which modal base?" becomes "<strong>whose norms?</strong>":
+the axis separating relativists from objectivists.</li>
+<li><strong>Analysis fails (conditional analysis, regress, Lehrer, finks):</strong> compare
+<strong>Moore's open-question argument</strong>. For any naturalistic analysis
+<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mopen amsrm">┌</span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="mord text"><span class="mord"> deserves </span></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel"><span class="mrel">=</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">df</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Φ</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="mclose">)</span><span class="mclose amsrm">┐</span></span></span></span>,
+"granted <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">Φ</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="mclose">)</span></span></span></span>, but does she <em>deserve</em> it?" stays open.</li>
+<li><strong>Ramsey–Lewis trichotomy and error theory:</strong> Ramsify folk morality and the same
+trichotomy appears, with <strong>Mackie's moral error theory</strong> as the exact analogue of
+free-will error theory, and "queerness" as the analogue of the manifestation worry.</li>
+<li><strong>Externalist rescue via causal–historical reference:</strong> blocked by <strong>Moral Twin
+Earth</strong> (Horgan &amp; Timmons). Communities whose "good" is regulated by <em>different</em>
+natural properties still strike us as <strong>disagreeing</strong>, not as talking past each
+other: evidence that moral terms do not get their content the way "water" does.</li>
+<li><strong>Use / inferentialist meaning:</strong> if desert-ascriptions are <strong>expressive</strong> rather
+than descriptive (Ayer, Stevenson, Hare, Blackburn, Gibbard), (A) is not a factual
+residue at all but a <strong>disagreement in attitude</strong>, Stevenson's own term.
+Stevenson also supplies the notion of <em>persuasive definition</em> used just below.</li>
+<li><strong>Manifestation requirement:</strong> what would distinguish a world in which she
+<em>really deserves</em> suffering from one in which we are merely disposed to impose
+it? The Dummettian pressure applied to agent-causation applies verbatim to basic
+desert.</li>
+<li><strong>Polysemy, contextualism, open texture:</strong> "Responsible" already splits three
+ways: <a href="../01-freewill/08-concepts/01-moral-responsibility.html">attributability, answerability, accountability</a>.
+This is polysemy of exactly the kind found in "free"; "desert" was shaped in
+practices (retribution, honour, divine judgment) that never had to rule on
+determined agents.</li>
+<li><strong>Experimental evidence of folk division:</strong> folk judgments about desert,
+retribution, and even about whether morality is objective are as framing-sensitive
+and internally divided as folk judgments about freedom.</li>
+</ul>
+<p>So the picture is not <em>contested semantics resting on settled normative bedrock</em>. It is <strong>two structurally isomorphic disputes stacked on one another</strong>, the upper no better founded than the lower. This should not be a surprise: it is what the method predicts. A style of analysis that finds definitional contestation wherever it looks has no license to stop looking at exactly the point where continuing would be inconvenient.</p>
+<h3 id="what-survives-the-regress"><a class="header" href="#what-survives-the-regress">What survives the regress</a></h3>
+<p>Three honest options remain, and it is worth being explicit about how modest they are.</p>
+<ol>
+<li><strong>No terminus (deflationary).</strong> There may be no vocabulary in which the disagreement can be stated to every party's satisfaction. This does not make the disagreement unreal or unimportant — people who cannot agree on how to state their dispute may still be disputing something. It makes it <strong>not resolvable by restatement</strong>. On this reading, Chalmers' test is a good instrument for exposing equivocation and a bad one for locating bedrock.</li>
+<li><strong>Practical rather than propositional bedrock.</strong> Even where no shared statement is available, the parties diverge in <strong>what they are prepared to do and to feel</strong>: whether to execute, whether to impose suffering beyond what protection and reform require, whether to sustain resentment toward an offender, whether to build a penal system around desert or around <a href="../01-freewill/05-hard-incompatibilism.html">quarantine and public health</a>. That divergence is genuine and consequential. But it is weaker than a non-verbal <em>residue</em> in the strict sense: on an expressivist reading it is disagreement in <strong>attitude and plan</strong>, which is exactly the kind of thing Carnap thought should be settled by <em>decision</em> rather than <em>discovery</em>. And it does not track the philosophical dispute cleanly — two people can agree entirely about penal policy while disputing desert, and two retributivists can disagree about free will.</li>
+<li><strong>Local, non-foundational progress.</strong> What semantics reliably delivers is <em>local</em>: that a particular argument equivocates (the Consequence Argument's "could"), that a particular position is committed to a particular definitional choice (the ledger of Part IV), that a particular inference is invalid (<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.05278em;">β</span></span></span></span> and agglomeration), that a particular import from physics is a pun (<a href="03-philosophy-of-bells-theorem.html">Bell's "free choice"</a>). These results are checkable, cumulative, and do not require a bedrock — nor are they undermined by the absence of one.</li>
+<li><strong>Granularity: replace the question with a list.</strong> Rather than seeking one vocabulary in which the parties can state their disagreement, <em>give up the assumption that "free will" names one thing</em> and settle the questions concept by concept. This is the constructive counterpart of the elimination test, and it is developed next.</li>
+</ol>
+<p>The third and fourth are the claims this remark is entitled to make. The fourth deserves its own treatment, because it converts the pessimism above into a workable procedure.</p>
+<h3 id="making-the-dispute-granular-free-will-as-a-list-of-concepts"><a class="header" href="#making-the-dispute-granular-free-will-as-a-list-of-concepts">Making the dispute granular: free will as a list of concepts</a></h3>
+<p>The elimination test tries to find <em>the</em> underlying dispute. The <strong>pluralist</strong> or <strong>subscript</strong> strategy abandons that ambition and does something more tractable: it <strong>concedes at the outset that "free will" has many meanings</strong>, refuses to adjudicate which is <em>the</em> meaning, and asks the questions that remain once the adjudication is dropped.</p>
+<p>Formally: let <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathcal" style="margin-right:0.09931em;">F</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">}</span></span></span></span> be an explicit, enumerated list of freedom-concepts — the ledger of Part IV <em>is</em> such a list, and it can be extended as needed. For each <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> ask two questions that have nothing to do with the word:</p>
+<ul>
+<li><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">Coh</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span> — is the concept <strong>coherent</strong>? Is it internally consistent, and does it have determinate content (does it meet the manifestation constraint, or is it a phrase with grammar and no assertibility conditions)?</li>
+<li><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">Inst</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span> — is it <strong>instantiated</strong>? Do actual human beings, in the actual world, satisfy it?</li>
+</ul>
+<p>These are ordinary questions of logic, physics, and psychology. Crucially, <strong>the parties largely agree on the answers</strong>, because the answers follow from the definitions plus uncontroversial background — exactly as Part IV showed the verdicts to be <em>entailments of the definition</em> rather than substantive claims about the world. Chalmers calls this the <strong>subscript gambit</strong>: replace the contested term with subscripted variants and proceed. It is the same manoeuvre as Carnap's <strong>internal/external</strong> distinction — <em>given</em> a framework, questions are internal and answerable; "which framework is correct?" is external, and settled by decision rather than discovery.</p>
+<p>Here is the assessment, using the numbering of the Part IV ledger:</p>
+<ul>
+<li><strong>1. Unimpeded action:</strong> coherent and instantiated; both sides agree. Even
+Pereboom and Caruso grant uncoerced action on one's desires.</li>
+<li><strong>3. Dispositional ability:</strong> coherent and instantiated; largely agreed.
+Disputes about dispositions (capacity + opportunity) concern technical masking
+issues, not doctrine.</li>
+<li><strong>5. Guidance control:</strong> coherent and instantiated; both sides agree. Skeptics
+grant moderately reasons-responsive guidance control; they deny it <em>suffices</em>.</li>
+<li><strong>8. Total-state leeway:</strong> coherent; instantiation is conditional. Both sides
+agree it is absent under determinism and chancy otherwise, as Part II computes.</li>
+<li><strong>10. Ultimate responsibility:</strong> coherent; instantiation unknown. Undetermined
+self-forming actions turn on unsettled neuroscience and interpretation of QM;
+the parties agree on the conditional but dispute whether it would <em>help</em> (luck).</li>
+<li><strong>11. Agent-causation:</strong> coherence <strong>contested</strong>; no positive evidence of
+instantiation. The coherence question <em>is</em> the dispute.</li>
+<li><strong>14. Causa sui:</strong> arguably incoherent and uninstantiated in any possible world.
+Agreement about instantiation does not extend to coherence.</li>
+<li><strong>15. Measurement independence:</strong> coherent and instantiated if QM is right;
+both sides agree. Both regard Bell / Conway–Kochen measurement independence as
+irrelevant to the philosophical dispute.</li>
+<li><strong>16. Legal voluntariness:</strong> coherent and instantiated; both sides agree.</li>
+</ul>
+<p>Notice what this assessment accomplishes. Most answers are <strong>agreed</strong>, and agreed for reasons both sides can check. The famous intractability does not distribute evenly across the debate; it concentrates in two questions — the coherence of agent-causation and of <em>causa sui</em> — plus one further item not addressed by coherence and instantiation alone: a <strong>selection function</strong></p>
+<p><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">{</span><span class="mord text"><span class="mord">normative roles</span></span><span class="mclose">}</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⟶</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathcal" style="margin-right:0.09931em;">F</span><span class="mpunct">,</span></span></span></span></span></p>
+<p>assigning to each role — grounding basic desert, licensing resentment, warranting punishment, sustaining the sense of authorship, satisfying the criminal law — the concept that fills it. <strong>The residual disagreement is a disagreement about <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span></span></span></span></strong>, and about almost nothing else.</p>
+<p>This is real progress, and of a kind the previous subsections might have seemed to rule out:</p>
+<ul>
+<li><strong>It stops the equivocation</strong> structurally rather than by exhortation. With subscripts in place, no argument can slide between readings between premises, because there are no unsubscripted readings left to slide between.</li>
+<li><strong>It relocates the disagreement into the open.</strong> "We disagree about <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span></span></span></span>" is a transparently <strong>normative</strong> claim. It no longer masquerades as a disagreement about physics, about what the agent did, or about what the folk mean.</li>
+<li><strong>It explains the persistent sense that both sides are right.</strong> Both are: they are asserting agreed answers about the concepts and disputing only <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span></span></span></span>.</li>
+<li><strong>It is already implicit in the best existing work.</strong> <a href="../01-freewill/02-compatibilism.html">Semicompatibilism</a> splits "free will" from "moral responsibility" and assigns them different concepts; Dennett speaks of <em>varieties</em> of free will and asks which is worth wanting; <a href="../01-freewill/06-other-positions.html">Vargas</a> separates the diagnostic from the prescriptive concept; <a href="../01-freewill/08-concepts/01-moral-responsibility.html">responsibility itself splits three ways</a>. Pluralism is not an exotic proposal but the tacit method of the field, made explicit.</li>
+</ul>
+<p>Four limits should be stated with equal clarity, or the strategy will promise more than it delivers.</p>
+<ol>
+<li><strong>Displacement, not dissolution.</strong> The disagreement about <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span></span></span></span> is the <em>whole</em> disagreement that mattered, now stated compactly. And "which <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span> grounds desert?" is the basic-desert framing again, so it inherits everything said above about <em>desert</em>: the regress is not escaped, only quarantined. What has improved is <em>locality</em> — we know exactly which question is contested — not tractability.</li>
+<li><strong>The hard questions stay hard.</strong> The strategy delivers agreement on the easy concepts and leaves the hard ones (agent-causation, <em>causa sui</em>, basic desert) precisely where they were. That is still worth having: it shows how <em>little</em> of the debate they occupy. But no one should mistake isolating an intractable question for answering it.</li>
+<li><strong>Enumerating the list is itself a substantive move.</strong> Who writes <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathcal" style="margin-right:0.09931em;">F</span></span></span></span>, and on what authority? A party can object that its concept has been mis-rendered or omitted. More seriously, pluralism presupposes that freedom is a <strong>family</strong> rather than a unity — and that is a contested first-order commitment. The <a href="../01-freewill/04-libertarianism.html">libertarian</a> may insist there is <em>one</em> thing, freedom, of which the compatibilist entries are counterfeits sharing a name; to hand him a numbered list is to have assumed his view false before the argument starts. The bar-list problem of the elimination test reappears here as a <strong>list-composition</strong> problem.</li>
+<li><strong>Subscripting can explain disagreement away rather than resolve it.</strong> Once terms are subscripted the parties no longer contradict one another — yet they <em>felt</em> they did, and that feeling may be evidence. This is exactly the moral of <strong>Moral Twin Earth</strong> in the paired diagnoses above: the intuition that two communities genuinely <em>disagree</em>, rather than talk past each other, is data against a disambiguating treatment. A theory on which no one ever disagreed about free will has arguably lost the phenomenon.</li>
+</ol>
+<p>And one practical pressure worth flagging: <strong>institutions cannot subscript.</strong> A court must return one sentence; a person must decide whether to forgive. Where a single decision is forced, the pluralist truce dissolves and <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span></span></span></span> must be chosen after all — which is why the granular approach clarifies the philosophy without relieving anyone of the choice.</p>
+<h3 id="the-basic-desert-framing-and-its-limits"><a class="header" href="#the-basic-desert-framing-and-its-limits">The basic-desert framing, and its limits</a></h3>
+<p>Against this background, the standard modern move deserves a more careful assessment than it usually gets. Defining free will as <em>the control required for basic desert</em> (definition 12) is a genuine improvement: it fixes the definiendum by a <strong>role specified in advance</strong>, so one cannot win by proposing a weaker analysis without also showing the weaker analysis adequate to the role. It converts "what does 'free' mean?" — where anything goes — into "is <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">X</span></span></span></span> enough for basic desert?", where there is something determinate to argue about.</p>
+<p>But it does not immunize the debate against verbal dispute; it <strong>exports</strong> the problem. The role-description is itself stated in contested vocabulary, and it is definition 12 of the ledger doing precisely the same kind of work one level up: fixing a term by stipulation and inheriting whatever indeterminacy the stipulating vocabulary carries. Someone who denies that basic desert is coherent, or who is an expressivist about desert-ascriptions, has been handed a definiendum they regard as defective. The framing buys <strong>clarity about where the disagreement lies</strong>; it does not buy tractability, and it quietly presupposes that the moral vocabulary is in better order than the modal vocabulary it replaced. Nothing in Parts I–V suggests it is.</p>
+<h3 id="persuasive-definition-the-standing-charge-against-compatibilism"><a class="header" href="#persuasive-definition-the-standing-charge-against-compatibilism">Persuasive definition: the standing charge against compatibilism</a></h3>
+<p>There is a specific way a definition can go wrong that is worth naming. A <strong>persuasive definition</strong> (Stevenson) retains a term's <em>emotive</em> force while quietly altering its <em>descriptive</em> content, thereby transferring approval that was earned by the old content to the new one. "Free will" is heavily loaded: it carries dignity, authorship, desert, the sense of being a self rather than a mechanism.</p>
+<p>This is exactly the charge Kant levelled at compatibilism — a "wretched subterfuge" that offers only the freedom of a turnspit, which once wound up carries out its motions "of itself" — and James's "quagmire of evasion." The complaint is not that the compatibilist's analysandum is <em>unreal</em>; reasons-responsiveness is perfectly real. It is that the compatibilist is charging the old price for a new product: keeping the honorific "free will," and with it the license to blame and punish in the old way, while having replaced its content with something that does not obviously underwrite that license.</p>
+<p>The compatibilist reply is symmetric and equally forceful. The <em>incompatibilist</em> is the one guilty of a persuasive definition: he has inflated "free" into a requirement (self-causation, contra-causal origination) that nothing could possibly satisfy, then announced with an air of discovery that nothing satisfies it. The incompatibilist's "free will" is a <strong>persuasive re-definition upward</strong>; the compatibilist's is one <em>downward</em>. Dennett's response is to bite the normative bullet: the compatibilist notion is the "free will <strong>worth wanting</strong>," the one doing all the actual work in deliberation, self-control, and moral education — and if libertarian free will is unattainable, wanting it is like resenting one's inability to be <em>causa sui</em>.</p>
+<p>Notice that this exchange is not resolvable by better semantics about <em>freedom</em>. It is a dispute about <strong>which capacity deserves the honorific and the normative license</strong> — which is to say it is the upper-storey dispute of the previous subsection, wearing a linguistic disguise. And, as we have just seen, that storey is not built on rock either: "deserves the license" is contested in the same ways "free" is. The persuasive-definition charge is therefore symmetric all the way up — each side can accuse the other of trading on an evaluative term whose content it has quietly set, and neither accusation can be adjudicated by producing the correct definition.</p>
+<h3 id="analysis-explication-engineering"><a class="header" href="#analysis-explication-engineering">Analysis, explication, engineering</a></h3>
+<p>Given all of the above, three methodologies are available, and much confusion comes from mixing them.</p>
+<ul>
+<li><strong>Conceptual analysis:</strong> describe the concept we have. Success means extensional
+adequacy to intuitions about cases. Examples: classical compatibilism, the
+conditional analysis, and most of the debate before 1990.</li>
+<li><strong>Carnapian explication:</strong> replace a vague concept with a precise successor.
+Success means similarity to the original, exactness, fruitfulness, and simplicity.
+Examples: van Inwagen's <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span></span></span></span>, Fischer's guidance control, and Pereboom's basic desert.</li>
+<li><strong>Conceptual engineering:</strong> design the concept we <em>should</em> use. Success means
+serving our justified purposes. Examples:
+<a href="../01-freewill/06-other-positions.html">Vargas' revisionism</a>, Dennett's "worth wanting,"
+and <a href="../01-freewill/05-hard-incompatibilism.html">Caruso's public-health/quarantine model</a>.</li>
+</ul>
+<p>Quine's attack on the analytic/synthetic distinction bears directly here: if there are no analytic truths, then "conceptual analysis" of free will was never going to deliver definitional certainties, and the honest options are explication and engineering. But engineering has its own hazard, the <strong>Strawson objection to Carnap</strong>: changing the subject is not solving the problem. If you engineer a concept of freedom that everything satisfies, you have not shown that anyone deserves blame; you have shown that you can build a word that says so.</p>
+<p>The disciplined position is therefore: <em>analyze</em> to find out what we actually think (and use experimental data to check); <em>explicate</em> to make the alternatives precise; <em>engineer</em> only with an explicit account of the purposes served — and never let the engineered concept silently inherit the normative authority of the analyzed one.</p>
+<hr />
+<h2 id="part-vii--adequacy-conditions-on-a-definition"><a class="header" href="#part-vii--adequacy-conditions-on-a-definition">Part VII — Adequacy conditions on a definition</a></h2>
+<p>If definitions are partly up to us, they are not <em>arbitrarily</em> up to us. A proposed definition of free will can be assessed against constraints that are widely, though not universally, accepted:</p>
+<ol>
+<li><strong>Extensional adequacy on paradigms.</strong> It must count the coerced, the hypnotized, the compelled addict, the sleepwalker, and the person with a <a href="../../general/04-free-will.html">behaviour-altering tumour</a> as <em>unfree</em>, and the calm, informed, uncoerced deliberator as <em>free</em>. A definition that flattens these distinctions has lost the phenomenon.</li>
+<li><strong>Non-triviality in both directions.</strong> It must be neither trivially satisfied (freedom = doing what you did) nor trivially unsatisfiable (freedom = self-causation), on pain of being unable to explain why anyone ever thought the question hard.</li>
+<li><strong>Normative fitness.</strong> It must be plausible that satisfying it <em>makes a moral difference</em> — that it licenses whatever grade of responsibility is claimed for it. This is the constraint most often quietly violated.</li>
+<li><strong>Modal robustness.</strong> Its verdicts should not depend on undiscovered empirical minutiae in an implausible way: if whether you are blameworthy turns on the outcome of a coin-flip in quantum gravity, something has gone wrong.</li>
+<li><strong>Manifestability.</strong> There should be <em>some</em> difference in principle between satisfying and not satisfying it. This is the Dummettian constraint, and it is what agent-causation strains against.</li>
+<li><strong>Compositionality and integration.</strong> "Free" must combine sensibly with degree modifiers ("not entirely free"), with tense, and with the excusing vocabulary already in use. A theory of freedom that cannot explain <em>partial</em> freedom is failing a basic semantic requirement, since gradability is a robust feature of the actual predicate.</li>
+<li><strong>Explanatory transparency about the disagreement.</strong> A good definition should explain why intelligent people took the opposite view — as the modal-base diagnosis does.</li>
+</ol>
+<p>Most positions fail one of these conspicuously, and the pattern is illuminating: classical compatibilism strains at (3), libertarianism at (5), impossibilist definitions at (2), and revisionism at (1) — since it <em>deliberately</em> revises the extension.</p>
+<p>One caveat carries over from Part VI. Constraint (3) is the load-bearing one, and it is stated in vocabulary — <em>makes a moral difference</em>, <em>licenses responsibility</em> — that is contested in exactly the ways "free" is. So these are not neutral criteria adjudicating a semantic dispute from outside; they are a partly normative checklist, and disagreement about a definition can always be relocated into disagreement about whether it satisfies (3). The list is useful for making commitments explicit, not for settling them.</p>
+<hr />
+<h2 id="summary"><a class="header" href="#summary">Summary</a></h2>
+<ul>
+<li>
+<p>"Free" is a <strong>trouser-word</strong> defined by its excusing contrasts: The folk predicate is
+not built to answer the determinism question; determinism excuses nothing <em>locally</em></p>
+</li>
+<li>
+<p>"Could have done otherwise" is a <strong>relative modal</strong>: Its truth-value is fixed only by
+a contextual modal base; the compatibilist and incompatibilist choose different bases</p>
+</li>
+<li>
+<p>Enlarging the modal base <strong>shrinks</strong> possibility: There is a <em>scale</em> of freedoms, not
+a binary; determinism kills only the maximal reading</p>
+</li>
+<li>
+<p>The conditional analysis converts modal to <strong>counterfactual</strong>: Elegant but defeated by
+regress, Lehrer cases, finks and masks</p>
+</li>
+<li>
+<p>"Up to us" needs a <strong>logic</strong>, not just a gloss: The Consequence Argument's rule
+<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.05278em;">β</span></span></span></span> fails agglomeration; the master argument turns on idiom-logic</p>
+</li>
+<li>
+<p><strong>Ramsey–Lewis</strong> treatment of a folk term: Full realization → libertarianism;
+near-realization → compatibilism; failure → error theory; successor → revisionism</p>
+</li>
+<li>
+<p><strong>Externalist</strong> reference: Folk intuitions become irrelevant; free will's nature is a
+scientific discovery — if the term is kind-like at all</p>
+</li>
+<li>
+<p><strong>Use / inferentialist</strong> meaning: "Free" licenses reactive attitudes; determinism is
+inert unless it is an excuse (Strawson)</p>
+</li>
+<li>
+<p><strong>Manifestation</strong> requirement: Agent-causal libertarianism risks contentlessness, not
+merely falsity</p>
+</li>
+<li>
+<p>The concept is <strong>polysemous + context-sensitive + open-textured</strong>: Explains the folk
+data, the abstract/concrete reversal, and the permanence of the disagreement</p>
+</li>
+<li>
+<p>The dispute is <strong>partly</strong> verbal: Ban the word and much disagreement vanishes —
+apparently leaving <strong>basic desert</strong> and the <em>fittingness</em> of the reactive attitudes</p>
+</li>
+<li>
+<p>…but the ascent has <strong>no terminus</strong>: The residue can be rejected as a restatement, the
+bar-list is an unprincipled parameter, and <em>deserve</em> / <em>ought</em> / <em>fitting</em> submit to
+the same analysis (open question, Moral Twin Earth, expressivism, deontic ordering
+sources). Semantic ascent relocates the problem</p>
+</li>
+<li>
+<p>Go <strong>granular</strong> instead: "free will" as an enumerated list <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathcal" style="margin-right:0.09931em;">F</span></span></span></span>: Ask
+<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">Coh</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span> and <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathrm">Inst</span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">F</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span> separately for each concept. Most answers
+are agreed by all parties; the disagreement compresses into the coherence of
+agent-causation and <em>causa sui</em>, plus the choice of a selection function <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span></span></span></span> from
+normative roles to concepts</p>
+</li>
+</ul>
+<p>The practical upshot is a discipline for arguing about free will at all. <strong>State the definition first.</strong> Say what is held fixed in your "could." Say whether you are analyzing, explicating, or engineering. Say what normative work the definition is meant to do, and do not let it borrow authority from a different definition. When disagreement persists, apply the elimination test — while remembering what it can and cannot show: if the disagreement cannot be restated without the word, it was about the word; if it can, you have not struck bedrock but merely descended a floor, to the question of whether anyone ever <em>deserves</em> anything, which is contested in the same ways and for the same reasons. And when even that stalls, <strong>subscript</strong>: enumerate the concepts, settle coherence and instantiation for each, and let the argument concentrate on the one thing genuinely left over — which concept is asked to do which normative job.</p>
+<p>That qualification is the honest one, and it cuts against the tidy conclusion this Part might otherwise invite. Semantics explains an enormous amount about <em>why</em> the free-will debate has the shape it has: why it is intractable, why both sides find their own view obvious, why the folk data are contradictory, why the physics is so often misapplied. What it does not do — and, applied consistently to ethics as well, gives us no reason to expect it to do — is deliver a neutral vocabulary in which the surviving disagreement could be settled. The reasonable expectation is not resolution but <strong>hygiene</strong>: fewer equivocations, commitments stated rather than smuggled, an accurate view of where one's opponent actually stands — and a disagreement compressed until it is small enough to see whole.</p>
+<hr />
+<p>Related discussions: <a href="../../../docs/philosophy/07-language/03-theories-overview.html">Theories of Meaning: An Overview</a> (the theories of meaning applied here), <a href="../01-freewill/01-introduction.html">The Free Will Problem</a> and the position pages on <a href="../01-freewill/02-compatibilism.html">compatibilism</a>, <a href="../01-freewill/03-incompatibilism.html">incompatibilism</a>, <a href="../01-freewill/04-libertarianism.html">libertarianism</a>, <a href="../01-freewill/05-hard-incompatibilism.html">hard incompatibilism</a>, and <a href="../01-freewill/06-other-positions.html">other positions</a>; <a href="../01-freewill/07-arguments/01-consequence-argument.html">The Consequence Argument</a> and <a href="../01-freewill/07-arguments/02-frankfurt-cases.html">Frankfurt Cases</a> (the arguments disambiguated above); <a href="../01-freewill/08-concepts/01-moral-responsibility.html">Moral Responsibility</a> (the normative residue); <a href="../../general/04-free-will.html">What Is Free Will?</a> (the plain-language introduction); and <a href="03-philosophy-of-bells-theorem.html">The Philosophy of Bell's Theorem</a> (where "free choice" means something else entirely).</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="../../philosophy/A-remarks/11-other-minds-and-language.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <i class="fa fa-angle-left"></i>
+                            </a>
+
+                            <a rel="next prefetch" href="../../logic/00-README.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <i class="fa fa-angle-right"></i>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="../../philosophy/A-remarks/11-other-minds-and-language.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <i class="fa fa-angle-left"></i>
+                    </a>
+
+                    <a rel="next prefetch" href="../../logic/00-README.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <i class="fa fa-angle-right"></i>
+                    </a>
+            </nav>
+
+        </div>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="../../elasticlunr.min.js"></script>
+        <script src="../../mark.min.js"></script>
+        <script src="../../searcher.js"></script>
+
+        <script src="../../clipboard.min.js"></script>
+        <script src="../../highlight.js"></script>
+        <script src="../../book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="../../build/mermaid.min.js"></script>
+        <script src="../../build/mermaid-init.js"></script>
+
+
+
+    </div>
+    </body>
+</html>
